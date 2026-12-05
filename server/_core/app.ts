@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { publicPlatformScript } from "./publicConfig";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
+import { registerTelegramBotRoutes } from "../modules/telegram-bot";
 
 type CreateAppOptions = {
   /** HTTP server is required only when starting Vite's development middleware. */
@@ -17,6 +18,10 @@ type CreateAppOptions = {
 
 export async function createApp(options: CreateAppOptions = {}) {
   const app = express();
+
+  // The Telegram endpoint has its own small request limit and is registered before
+  // the general parsers used by the rest of the application.
+  registerTelegramBotRoutes(app);
 
   // Configure body parser with larger size limit for file uploads.
   app.use(express.json({ limit: "50mb" }));

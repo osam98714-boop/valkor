@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
+    "telegram:webhook:set": "node scripts/set-telegram-webhook.mjs",
     "db:push": "pnpm db:generate && pnpm db:migrate",
     "db:migrate": "node scripts/migrate-postgres.mjs",
     "db:seed": "tsx scripts/seed-store.ts",
